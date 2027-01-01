@@ -1,10 +1,10 @@
 {
-  "recordedAt": "2027-01-01T03:16:38.820Z",
+  "recordedAt": "2027-01-01T12:46:01.607Z",
   "baselinePassed": 7,
   "baselineBuildPassed": true,
   "baselineBundle": {
-    "file": "challenge-kit-BH33Oj1f.js index-yygRepYV.js runtime-DM6C9hUH.js student-challenge-Dc3LTxcR.js",
-    "sha256": "5cf20fb7d64224174bc6dadb1013b08029217aa9da01e4a91cb073b7c50adfa7"
+    "file": "challenge-kit-BH33Oj1f.js index-DvIN8Eh9.js runtime-DM6C9hUH.js student-challenge-CEofN7tb.js",
+    "sha256": "f53e5be2294ad497df6a8fd352ed9302c43ba72c5012b1b96785735388dc8826"
   },
   "validationCommand": "npm run build",
   "sources": {
@@ -24,7 +24,7 @@
       "name": "inverted scorer",
       "owner": "The MiMC key-recovery Challenge the worked program wins exactly as predicted: rounds-4 1, rounds-6 1, rounds-41 0",
       "failureMessages": [
-        "AssertionError: rounds-4: expected false to be true // Object.is equality\n    at /tmp/poseidon-forge-challenge-mutations-q5hxsE/src/challenge/mimc-game.test.ts:16:130\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-poseidon-forge/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: rounds-4: expected false to be true // Object.is equality\n    at /tmp/poseidon-forge-challenge-mutations-gwt7lk/src/challenge/mimc-game.test.ts:16:130\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-poseidon-forge/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
         "The MiMC key-recovery Challenge the control — try keys 0 to 999 — never wins against a 64-bit key"
@@ -32,8 +32,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-BH33Oj1f.js index-DTdVy9qc.js runtime-DM6C9hUH.js student-challenge-DtRt5_Ex.js",
-        "sha256": "aafddd58ecdd275063439ac88dc8a24f25cf4b4762816bde2c0121ffe7718d64"
+        "file": "challenge-kit-BH33Oj1f.js index-CXjgLOuf.js runtime-DM6C9hUH.js student-challenge-BhFYgLNi.js",
+        "sha256": "1f91ec6c33a157a5751eeb65cc8d052f5b3ccd172f16aad78bca3dce9079ab95"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -45,14 +45,14 @@
       "name": "query budget raised",
       "owner": "The MiMC key-recovery Challenge fails closed: a bad plaintext, a fourth query, an answer first, a malformed answer, sticky failure, a closed game",
       "failureMessages": [
-        "Error: promise resolved \"{ x: 4, …(5) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-poseidon-forge/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-poseidon-forge/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-poseidon-forge/node_modules/chai/index.js:1696:22)\n    at /tmp/poseidon-forge-challenge-mutations-q5hxsE/src/challenge/mimc-game.test.ts:57:39\n    at process.processTicksAndReject"
+        "Error: promise resolved \"{ x: 4, …(5) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-poseidon-forge/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-poseidon-forge/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-poseidon-forge/node_modules/chai/index.js:1696:22)\n    at /tmp/poseidon-forge-challenge-mutations-gwt7lk/src/challenge/mimc-game.test.ts:57:39\n    at process.processTicksAndReject"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-BH33Oj1f.js index-BZ6KaeOt.js runtime-DM6C9hUH.js student-challenge-CTFKGqyU.js",
-        "sha256": "bc3027138bc2d402252063ce13683450d975c5f4675b1a22c21d2f3b2f168623"
+        "file": "challenge-kit-BH33Oj1f.js index-C-a0Oveg.js runtime-DM6C9hUH.js student-challenge-yw47jvK4.js",
+        "sha256": "9d4086ab88054858228d5794cd5f651e9b221df0b0508e70f5d95b35cb1053d4"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -64,14 +64,14 @@
       "name": "round count capped",
       "owner": "The MiMC key-recovery Challenge each exercise encrypts with its own round count: ciphertexts recomputed here with an independent MiMC",
       "failureMessages": [
-        "AssertionError: rounds-41: expected '14277044197002278342' to be '5269565371344519091' // Object.is equality\n    at /tmp/poseidon-forge-challenge-mutations-q5hxsE/src/challenge/mimc-game.test.ts:43:23\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-poseidon-forge/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: rounds-41: expected '14277044197002278342' to be '5269565371344519091' // Object.is equality\n    at /tmp/poseidon-forge-challenge-mutations-gwt7lk/src/challenge/mimc-game.test.ts:43:23\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-poseidon-forge/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-BH33Oj1f.js index-qmUnK2-C.js runtime-DM6C9hUH.js student-challenge-Cgi9thEY.js",
-        "sha256": "ea6bdbe9a06e724d839b10962f51a7b9888382a4fa9072860dc21bde8a238ad1"
+        "file": "challenge-kit-BH33Oj1f.js index-CJ7l-LM-.js runtime-DM6C9hUH.js student-challenge-B48SJK3r.js",
+        "sha256": "848ed84ad8b54dd5224a8754e3426ebd76504f1f5c2a08f430529da4ae99f213"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -83,7 +83,7 @@
       "name": "ciphertext of a different plaintext",
       "owner": "The MiMC key-recovery Challenge the worked program wins exactly as predicted: rounds-4 1, rounds-6 1, rounds-41 0",
       "failureMessages": [
-        "AssertionError: rounds-4: expected false to be true // Object.is equality\n    at /tmp/poseidon-forge-challenge-mutations-q5hxsE/src/challenge/mimc-game.test.ts:16:130\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-poseidon-forge/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: rounds-4: expected false to be true // Object.is equality\n    at /tmp/poseidon-forge-challenge-mutations-gwt7lk/src/challenge/mimc-game.test.ts:16:130\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-poseidon-forge/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
         "The MiMC key-recovery Challenge each exercise encrypts with its own round count: ciphertexts recomputed here with an independent MiMC"
@@ -91,8 +91,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-BH33Oj1f.js index-upx5gNo3.js runtime-DM6C9hUH.js student-challenge-srDm9U2y.js",
-        "sha256": "82118a2ae2cf173daefcb990f0333e63f8f7dabbb85b319256af4afbfd3a60b0"
+        "file": "challenge-kit-BH33Oj1f.js index-C9-EKGOD.js runtime-DM6C9hUH.js student-challenge-CCt0XZWe.js",
+        "sha256": "ade9f52415ac0ab5597b4c81f1e7f87eb599f161a53425cba82c7301fcec210e"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -104,14 +104,14 @@
       "name": "plaintext bound off by one",
       "owner": "The MiMC key-recovery Challenge fails closed: a bad plaintext, a fourth query, an answer first, a malformed answer, sticky failure, a closed game",
       "failureMessages": [
-        "Error: promise resolved \"{ x: 4294967296, …(5) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-poseidon-forge/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-poseidon-forge/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-poseidon-forge/node_modules/chai/index.js:1696:22)\n    at /tmp/poseidon-forge-challenge-mutations-q5hxsE/src/challenge/mimc-game.test.ts:52:43\n    at process.processTicks"
+        "Error: promise resolved \"{ x: 4294967296, …(5) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-poseidon-forge/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-poseidon-forge/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-poseidon-forge/node_modules/chai/index.js:1696:22)\n    at /tmp/poseidon-forge-challenge-mutations-gwt7lk/src/challenge/mimc-game.test.ts:52:43\n    at process.processTicks"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-BH33Oj1f.js index-CC304BNS.js runtime-DM6C9hUH.js student-challenge-2M_oSKal.js",
-        "sha256": "2f839c2116cfcf1b9a8db4e23dc35e234b93238ee43692dbd0f6bd34d29a34fe"
+        "file": "challenge-kit-BH33Oj1f.js index-BFuefWXn.js runtime-DM6C9hUH.js student-challenge-BOlYKhCr.js",
+        "sha256": "6544b63ab065a536052fcb727b7eeef566428dc25f00619559689fd0e26fd8db"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -123,14 +123,14 @@
       "name": "any string answer accepted",
       "owner": "The MiMC key-recovery Challenge fails closed: a bad plaintext, a fourth query, an answer first, a malformed answer, sticky failure, a closed game",
       "failureMessages": [
-        "AssertionError: expected [Function] to throw an error\n    at Proxy.<anonymous> (file:///home/claude/crypto-lab-poseidon-forge/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2004:114)\n    at Proxy.<anonymous> (file:///home/claude/crypto-lab-poseidon-forge/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///home/claude/crypto-lab-poseidon-forge/node_modules/chai/index.js:1737:25)\n    at /tmp/poseidon-forge-challenge-mutations-q5hxsE/src/challenge/mimc-game.test.ts:64:40\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5"
+        "AssertionError: expected [Function] to throw an error\n    at Proxy.<anonymous> (file:///home/claude/crypto-lab-poseidon-forge/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2004:114)\n    at Proxy.<anonymous> (file:///home/claude/crypto-lab-poseidon-forge/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///home/claude/crypto-lab-poseidon-forge/node_modules/chai/index.js:1737:25)\n    at /tmp/poseidon-forge-challenge-mutations-gwt7lk/src/challenge/mimc-game.test.ts:64:40\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-BH33Oj1f.js index-CE6STVp_.js runtime-DM6C9hUH.js student-challenge-BOkYcnt8.js",
-        "sha256": "0cc2476921bf6da834b5af47a3c566301841063df84bbd4a9591b69442e9c58f"
+        "file": "challenge-kit-BH33Oj1f.js index-DJjzrTFI.js runtime-DM6C9hUH.js student-challenge-CElJOB8o.js",
+        "sha256": "17af1ee467edd4ff818c50cdf334175053e348112af560ba47c9fc5724f4756a"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -142,14 +142,14 @@
       "name": "leading zeros accepted",
       "owner": "The MiMC key-recovery Challenge fails closed: a bad plaintext, a fourth query, an answer first, a malformed answer, sticky failure, a closed game",
       "failureMessages": [
-        "AssertionError: expected [Function] to throw an error\n    at Proxy.<anonymous> (file:///home/claude/crypto-lab-poseidon-forge/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2004:114)\n    at Proxy.<anonymous> (file:///home/claude/crypto-lab-poseidon-forge/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///home/claude/crypto-lab-poseidon-forge/node_modules/chai/index.js:1737:25)\n    at /tmp/poseidon-forge-challenge-mutations-q5hxsE/src/challenge/mimc-game.test.ts:64:40\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5"
+        "AssertionError: expected [Function] to throw an error\n    at Proxy.<anonymous> (file:///home/claude/crypto-lab-poseidon-forge/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2004:114)\n    at Proxy.<anonymous> (file:///home/claude/crypto-lab-poseidon-forge/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///home/claude/crypto-lab-poseidon-forge/node_modules/chai/index.js:1737:25)\n    at /tmp/poseidon-forge-challenge-mutations-gwt7lk/src/challenge/mimc-game.test.ts:64:40\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-BH33Oj1f.js index-Db3GdKRB.js runtime-DM6C9hUH.js student-challenge-wJLzp3HV.js",
-        "sha256": "65a5dd8094b3920852768aa04cf2263e750a5510158506c1acccc838f33c4fb9"
+        "file": "challenge-kit-BH33Oj1f.js index-DT_JmSpw.js runtime-DM6C9hUH.js student-challenge-CNLyx_Lv.js",
+        "sha256": "8026dfb230e51377132b0b6afd3555ecede9956fb577e507744ff26e68e27e60"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -161,14 +161,14 @@
       "name": "forgotten sticky failure",
       "owner": "The MiMC key-recovery Challenge fails closed: a bad plaintext, a fourth query, an answer first, a malformed answer, sticky failure, a closed game",
       "failureMessages": [
-        "Error: promise resolved \"{ x: 1, …(5) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-poseidon-forge/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-poseidon-forge/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-poseidon-forge/node_modules/chai/index.js:1696:22)\n    at /tmp/poseidon-forge-challenge-mutations-q5hxsE/src/challenge/mimc-game.test.ts:53:41\n    at process.processTicksAndReject"
+        "Error: promise resolved \"{ x: 1, …(5) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-poseidon-forge/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-poseidon-forge/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-poseidon-forge/node_modules/chai/index.js:1696:22)\n    at /tmp/poseidon-forge-challenge-mutations-gwt7lk/src/challenge/mimc-game.test.ts:53:41\n    at process.processTicksAndReject"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-BH33Oj1f.js index-ByFBiIw2.js runtime-DM6C9hUH.js student-challenge-CLHpy7tv.js",
-        "sha256": "7ad8575b7eb3337237f43de868982ed8f17433f3ad8a6220e881126323633497"
+        "file": "challenge-kit-BH33Oj1f.js index-BlCsQphU.js runtime-DM6C9hUH.js student-challenge-C9bTOHls.js",
+        "sha256": "3622d6e6c1d1bdea9fc708f4258e17e4da16c7de57f959e55c0dce18e0bb3786"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -180,14 +180,14 @@
       "name": "answer before a query accepted",
       "owner": "The MiMC key-recovery Challenge fails closed: a bad plaintext, a fourth query, an answer first, a malformed answer, sticky failure, a closed game",
       "failureMessages": [
-        "AssertionError: expected [Function] to throw an error\n    at Proxy.<anonymous> (file:///home/claude/crypto-lab-poseidon-forge/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2004:114)\n    at Proxy.<anonymous> (file:///home/claude/crypto-lab-poseidon-forge/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///home/claude/crypto-lab-poseidon-forge/node_modules/chai/index.js:1737:25)\n    at /tmp/poseidon-forge-challenge-mutations-q5hxsE/src/challenge/mimc-game.test.ts:60:51\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5"
+        "AssertionError: expected [Function] to throw an error\n    at Proxy.<anonymous> (file:///home/claude/crypto-lab-poseidon-forge/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2004:114)\n    at Proxy.<anonymous> (file:///home/claude/crypto-lab-poseidon-forge/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///home/claude/crypto-lab-poseidon-forge/node_modules/chai/index.js:1737:25)\n    at /tmp/poseidon-forge-challenge-mutations-gwt7lk/src/challenge/mimc-game.test.ts:60:51\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-BH33Oj1f.js index-CjZn9dlj.js runtime-DM6C9hUH.js student-challenge-Bz-pF3F8.js",
-        "sha256": "beb701df8aec9a4eb55fff135c03e027e665d12a9974076ae9179134b836a83c"
+        "file": "challenge-kit-BH33Oj1f.js index-DTzOjlDT.js runtime-DM6C9hUH.js student-challenge-DL9bEBiE.js",
+        "sha256": "0cd6da26df2880464945f03ec5a4da8d739944b277dce2a1fefa08e345d8251b"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -199,14 +199,14 @@
       "name": "key not from the game's random bytes",
       "owner": "The MiMC key-recovery Challenge draws exactly 8 random bytes per game, the key big-endian mod p, and refuses a bad random source",
       "failureMessages": [
-        "AssertionError: expected 9 to be 8 // Object.is equality\n    at Object.randomBytes (/tmp/poseidon-forge-challenge-mutations-q5hxsE/src/challenge/mimc-game.test.ts:74:81)\n    at createMimcGame (/tmp/poseidon-forge-challenge-mutations-q5hxsE/src/challenge/mimc-game.ts:60:26)\n    at /tmp/poseidon-forge-challenge-mutations-q5hxsE/src/challenge/mimc-game.test.ts:74:11\n    at file:///home/claude/crypto-lab-poseidon-forge/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/claude/crypto-lab-poseidon-forge/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///h"
+        "AssertionError: expected 9 to be 8 // Object.is equality\n    at Object.randomBytes (/tmp/poseidon-forge-challenge-mutations-gwt7lk/src/challenge/mimc-game.test.ts:74:81)\n    at createMimcGame (/tmp/poseidon-forge-challenge-mutations-gwt7lk/src/challenge/mimc-game.ts:60:26)\n    at /tmp/poseidon-forge-challenge-mutations-gwt7lk/src/challenge/mimc-game.test.ts:74:11\n    at file:///home/claude/crypto-lab-poseidon-forge/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/claude/crypto-lab-poseidon-forge/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///h"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-BH33Oj1f.js index-GBTYYGlA.js runtime-DM6C9hUH.js student-challenge-BzbnLown.js",
-        "sha256": "eaef8c1356bceea0c362be18281f6c194be409edeabcefeff09313d43d116bcb"
+        "file": "challenge-kit-BH33Oj1f.js index-B-lpQNEB.js runtime-DM6C9hUH.js student-challenge-CM0ms6as.js",
+        "sha256": "f495fe5ae7886ad1877d60440e39c2271d40d493b8b925e62c0d56e259de22ff"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -218,14 +218,14 @@
       "name": "key read little-endian",
       "owner": "The MiMC key-recovery Challenge draws exactly 8 random bytes per game, the key big-endian mod p, and refuses a bad random source",
       "failureMessages": [
-        "AssertionError: expected 144396663052566528n to be 258n // Object.is equality\n    at /tmp/poseidon-forge-challenge-mutations-q5hxsE/src/challenge/mimc-game.test.ts:77:62\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)"
+        "AssertionError: expected 144396663052566528n to be 258n // Object.is equality\n    at /tmp/poseidon-forge-challenge-mutations-gwt7lk/src/challenge/mimc-game.test.ts:77:62\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-BH33Oj1f.js index-D0tuyrH5.js runtime-DM6C9hUH.js student-challenge-Cgid1NFM.js",
-        "sha256": "8a6a35e871e9dfc34369c74e2cfe2410ea4be69e0a1d97523c11389b78673f37"
+        "file": "challenge-kit-BH33Oj1f.js index-Crzq0d5I.js runtime-DM6C9hUH.js student-challenge-CZ1dDHru.js",
+        "sha256": "aa35707d7c815eee456894e4c2da8cff2d7f44d21473b4a763e1267add4674ec"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -236,8 +236,8 @@
   ],
   "restoredPassed": 7,
   "restoredBundle": {
-    "file": "challenge-kit-BH33Oj1f.js index-yygRepYV.js runtime-DM6C9hUH.js student-challenge-Dc3LTxcR.js",
-    "sha256": "5cf20fb7d64224174bc6dadb1013b08029217aa9da01e4a91cb073b7c50adfa7"
+    "file": "challenge-kit-BH33Oj1f.js index-DvIN8Eh9.js runtime-DM6C9hUH.js student-challenge-CEofN7tb.js",
+    "sha256": "f53e5be2294ad497df6a8fd352ed9302c43ba72c5012b1b96785735388dc8826"
   },
   "restored": true,
   "allKilled": true
