@@ -12,6 +12,7 @@ import { boot } from './gate';
  * Grain generator), the difference tables and linear correlations of exhibit 05 with its
  * own loops, and checks every recovered key and CICO solution by re-encrypting.
  */
+const hexToBytes = (h: string): Buffer => Buffer.from(h, 'hex');
 const mod = (a: bigint, p: bigint): bigint => ((a % p) + p) % p;
 const powm = (b: bigint, e: bigint, p: bigint): bigint => {
   let r = 1n;
@@ -120,7 +121,7 @@ test.describe('displayed claims', () => {
     const e = await raw<Perm>(page, 'ps-raw');
     expect(e.output).toEqual(refPermute([0n, 1n, 0x1234n]).map(hex64));
     // The sponge: capacity 2^64, pad with 1 then 0s, two elements per call (docs/brief.md, Fact 6).
-    for (const msg of ['1, 2, 3', '1, 2, 3, 4, 5', '7']) {
+    for (const msg of ['1, 2, 3', '1, 2, 3, 4, 5', '7', '7, 8', '7, 8, 9, 10']) {
       await page.locator('#ps-msg').fill(msg);
       await page.locator('#ps-hash').click();
       const m = msg.split(',').map((x) => BigInt(x.trim()));
@@ -179,7 +180,7 @@ test.describe('displayed claims', () => {
   test('the negative claim: every statistical check passes and two pairs still give up the key', async ({ page }) => {
     test.setTimeout(180_000);
     await boot(page, 'dark');
-    await openTab(page, /Statistics say safe/);
+    await openTab(page, /What statistics check/);
     const out = page.locator('#st-out');
     // 1. Reached.
     await expect(out.locator('.verdict[data-verdict="all-checks-passed-key-recovered"]')).toBeVisible({ timeout: 60_000 });
@@ -225,5 +226,85 @@ test.describe('displayed claims', () => {
     await expect(claim).toBeVisible();
     await expect(claim).toContainText('Passing these statistical checks does not make this MiMC instance secure.');
     await expect(claim).toContainText('two known plaintext–ciphertext pairs still give up the key');
+  });
+
+  // ---- Outside review of 2027-01-01 (docs/review-2027-01-01.md) ----
+
+  /** The lab's sponge, written here with the official constants (refPermute), for any element list. */
+  const refSponge = (m: bigint[]): { digest: bigint; calls: number } => {
+    const padded = [...m, 1n];
+    while (padded.length % 2) padded.push(0n);
+    let st = [2n ** 64n, 0n, 0n];
+    for (let i = 0; i < padded.length; i += 2) st = refPermute([st[0], mod(st[1] + padded[i], RP_), mod(st[2] + padded[i + 1], RP_)]);
+    return { digest: st[1], calls: padded.length / 2 };
+  };
+
+  test('review P1: complete hashes on matched workloads — digests and counts re-derived, MiMC kept apart', async ({ page }) => {
+    test.setTimeout(120_000);
+    await boot(page, 'dark');
+    type W = { id: string; shaBytes: string; poseidonInput: string[] | string; elements: number; sha: { constraints: number; calls: number; digest: string; output: number }; poseidon: { constraints: number; calls: number; digest: string; encoding: number; output: number } };
+    await expect.poll(async () => ((await raw<{ workloads?: W[] }>(page, 'cn-raw')).workloads ?? []).length, { timeout: 60_000 }).toBe(3);
+    const ws = (await raw<{ workloads: W[] }>(page, 'cn-raw')).workloads;
+    for (const w of ws) {
+      const bytes = hexToBytes(w.shaBytes);
+      expect(w.sha.digest).toBe(createHash('sha256').update(bytes).digest('hex'));
+      const elements = Array.isArray(w.poseidonInput) ? w.poseidonInput.map(BigInt) : Array.from({ length: Math.ceil(bytes.length / 31) }, (_, i) => BigInt(`0x${bytes.subarray(31 * i, 31 * i + 31).toString('hex')}`));
+      const ref = refSponge(elements);
+      expect([w.poseidon.digest, w.poseidon.calls, w.elements]).toEqual([hex64(ref.digest), ref.calls, elements.length]);
+      // Hand formulas: SHA-256 27,184 + 26,928 per further block + 2 output bindings; the sponge 243 per call,
+      // less 3 per lane still constant in the first round, + 1 output binding, + 8 per byte of byte input.
+      const k = Math.ceil((bytes.length + 9) / 64);
+      expect([w.sha.constraints, w.sha.calls]).toEqual([27184 + 26928 * (k - 1) + 2, k]);
+      const encoding = Array.isArray(w.poseidonInput) ? 0 : 8 * bytes.length;
+      expect(w.poseidon.encoding).toBe(encoding);
+      expect(w.poseidon.constraints).toBe(encoding + 243 * ref.calls - 3 * (elements.length === 1 ? 2 : 1) + 1);
+      await expect(page.locator(`#cn-workloads tr[data-workload="${w.id}"] [data-field="ratio"]`)).toHaveText(`${(w.sha.constraints / w.poseidon.constraints).toFixed(1)}×`);
+    }
+    await expect(page.locator('#cn-table tr[data-hash="MiMC-7"]')).toHaveCount(0);
+    await expect(page.locator('#cn-mimc')).toContainText('Not a hash');
+    await expect(page.locator('#cn-per-call')).toContainText('That is a ratio of units, not of hashes');
+    await expect(page.locator('#cn-out .verdict')).toContainText('is the per-call ratio only');
+  });
+
+  test('review P2: with the input fixed, a wrong claimed digest fails the constraint that binds the public wire', async ({ page }) => {
+    await boot(page, 'dark');
+    await expect(page.locator('#cn-out .verdict')).toBeVisible({ timeout: 60_000 });
+    await page.locator('#cn-wrong-claim').click();
+    await expect(page.locator('#cn-claim-out .verdict[data-verdict="claim-rejected"]')).toBeVisible({ timeout: 30_000 });
+    const d = await raw<{ message: string[]; computed: string; claimed: string; publicWires: number; firstUnsatisfied: number; failedKind: string; constraints: number }>(page, 'cn-claim-raw');
+    const honest = refSponge(d.message.map(BigInt)).digest;
+    expect(d.computed).toBe(hex64(honest));
+    expect(d.claimed).toBe(hex64(honest + 1n));
+    expect([d.failedKind, d.firstUnsatisfied, d.publicWires]).toEqual(['output', d.constraints - 1, 1]);
+    await expect(page.locator('#cn-claim-out')).toContainText('Public: the claimed digest');
+  });
+
+  test('review P3: a non-canonical element is refused, and the sponge is labelled as this lab’s, not interoperable', async ({ page }) => {
+    await boot(page, 'dark');
+    await openTab(page, /Poseidon: full and partial rounds/);
+    await expect(page.locator('#ps-sponge-scope')).toContainText('This lab’s sponge, not an interoperable Poseidon hash.');
+    await page.locator('#ps-msg').fill(`1, ${RP_}`);
+    await page.locator('#ps-hash').click();
+    await expect(page.locator('#ps-sponge-out .verdict[data-verdict="refused-input"]')).toBeVisible();
+    await page.locator('#ps-msg').fill(`1, ${RP_ - 1n}`);
+    await page.locator('#ps-hash').click();
+    await expect(page.locator('#ps-sponge-out [data-field="digest"]')).toHaveText(hex64(refSponge([1n, RP_ - 1n]).digest));
+  });
+
+  test('review P4: the statistics exhibit says exactly what ran and how it was calibrated — and nowhere that statistics say safe', async ({ page }) => {
+    test.setTimeout(180_000);
+    await boot(page, 'dark');
+    await openTab(page, /What statistics check/);
+    await expect(page.locator('#st-out .verdict')).toBeVisible({ timeout: 60_000 });
+    const d = await raw<{ ddt: unknown[]; ddtMax: number; ddtBound: number; lat: unknown[]; latMax: number; latBound: number }>(page, 'st-raw');
+    const cal = page.locator('#st-calibration');
+    await expect(cal).toContainText(`${d.ddt.length} fixed nonzero input differences`);
+    await expect(cal).toContainText(`the largest count is ${d.ddtMax}, against a bound of ${d.ddtBound}`);
+    await expect(cal).toContainText(`is ${d.latMax.toFixed(2)}, against ${d.latBound.toFixed(2)}`);
+    await expect(cal).toContainText('under a heuristic model');
+    await expect(cal).toContainText('no threshold here proves security');
+    await expect(cal).toContainText('reduced-round toy');
+    const text = (await page.locator('main').textContent()) ?? '';
+    for (const banned of ['Statistics say safe', 'two rounds already defeat', 'rule out differential and linear attacks']) expect(text, banned).not.toContain(banned);
   });
 });

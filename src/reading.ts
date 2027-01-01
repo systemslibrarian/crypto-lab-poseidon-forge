@@ -84,7 +84,7 @@ export const EXHIBIT_NOTES = {
     { paper: RESCUE, why: 'The Marvellous answer to univariate attacks: alternate x^α with its inverse, so the cipher has low degree in neither direction — which is why the bounty attacks on Rescue-Prime needed multivariate systems instead.' },
   ],
   'panel-stats': [
-    { paper: MIMC, why: 'Section 4 argues that x^3 is differentially 2-uniform, so any two-round differential trail is already useless, and that linear attacks pose no threat either — then sets the round count from interpolation instead. The fixture shows both halves of that argument.' },
+    { paper: MIMC, why: 'Section 4 argues that x^3 is differentially 2-uniform, so for the paper’s large fields any differential trail of two or more rounds has too low a probability to be useful (a bound on single trails, not a measurement), and that linear attacks pose no threat either — then sets the round count from interpolation instead. The fixture shows both halves of that argument.' },
     { paper: JK, why: 'The attack the statistics cannot see: with one more pair than the degree, interpolation predicts every ciphertext.' },
   ],
   challenge: [
@@ -99,7 +99,7 @@ export const EXHIBIT_LABELS: Readonly<Record<keyof typeof EXHIBIT_NOTES, string>
   'panel-mimc': 'MiMC: one cube per round',
   'panel-poseidon': 'Poseidon: full and partial rounds',
   'panel-attack': 'Solving the equations',
-  'panel-stats': 'Statistics say safe',
+  'panel-stats': 'What statistics check',
   challenge: 'Challenge',
 };
 

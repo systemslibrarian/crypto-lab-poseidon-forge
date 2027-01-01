@@ -22,11 +22,21 @@ export interface RoundTrace {
 
 export const roundKind = (r: number, RF: number, RP: number): RoundKind => (r < RF / 2 || r >= RF / 2 + RP ? 'full' : 'partial');
 
+/**
+ * The domain (review P3, 2027-01-01): a field element is an integer 0 ≤ x < p, the canonical
+ * representative. An integer outside that range is REFUSED rather than reduced mod p — reducing
+ * would make distinct external integers (x and x + p) hash identically.
+ */
+export function assertCanonical(x: bigint, p: bigint, what: string): bigint {
+  if (typeof x !== 'bigint' || x < 0n || x >= p) throw new RangeError(`${what} is not a canonical field element: it must be an integer from 0 to p − 1.`);
+  return x;
+}
+
 export function permute(params: PoseidonParams, input: readonly bigint[], trace?: RoundTrace[]): bigint[] {
   const { p, t, alpha, RF, RP } = params.spec;
   if (input.length !== t) throw new RangeError(`The permutation takes exactly ${t} field elements.`);
   const F = new Field(p);
-  let s = input.map((x) => F.norm(x));
+  let s = input.map((x, i) => assertCanonical(x, p, `State element ${i}`));
   let k = 0;
   for (let r = 0; r < RF + RP; r++) {
     const kind = roundKind(r, RF, RP);
@@ -54,16 +64,21 @@ export interface SpongeRun {
 }
 
 /**
- * Variable-input-length sponge hash (§2.1 and §4.2): pad with one element 1 and then 0s
+ * THE LAB'S variable-input-length sponge (§2.1 and §4.2): pad with one element 1 and then 0s
  * to a multiple of the rate, start from (capacity value, 0, …), add each rate-sized chunk
  * into the rate part and apply the permutation, then output state[1]. Capacity = state[0],
  * rate = state[1..t−1] (the lab's convention; docs/decisions.md).
+ *
+ * Not an interoperable "Poseidon hash": libraries fix the capacity value, the capacity's
+ * position, the padding and the output element differently (many use a constant-length mode
+ * with no padding), so the same message gives different digests there. Its vectors are this
+ * lab's, from docs/kat/poseidon_sponge_reference.py. Message elements must be canonical.
  */
 export function spongeHash(params: PoseidonParams, message: readonly bigint[]): SpongeRun {
   const { p, t } = params.spec;
   const F = new Field(p);
   const rate = t - 1;
-  const padded = [...message.map((m) => F.norm(m)), 1n];
+  const padded = [...message.map((m, i) => assertCanonical(m, p, `Message element ${i}`)), 1n];
   while (padded.length % rate) padded.push(0n);
   let state: bigint[] = [VARIABLE_LENGTH_CAPACITY, ...new Array(rate).fill(0n)];
   const blocks: bigint[][] = [];

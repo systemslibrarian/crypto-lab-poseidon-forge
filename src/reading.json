@@ -24,7 +24,7 @@
     "doi": "10.1007/978-3-662-53887-6_7",
     "catalogId": "EP2016-0492",
     "checkedUtc": "2026-12-31",
-    "note": "MiMC: one cube per round: The cipher itself: a key addition, a round constant and a cube in every round, c_0 = 0, the key added again at the end, gcd(3, p − 1) = 1 for the cube to permute a prime field, and r = ⌈log_3 p⌉ rounds, derived from the interpolation attack. Statistics say safe: Section 4 argues that x^3 is differentially 2-uniform, so any two-round differential trail is already useless, and that linear attacks pose no threat either — then sets the round count from interpolation instead. The fixture shows both halves of that argument. Challenge: The cipher the game runs, MiMC-p/p over a prime field, with the round count the paper prescribes for the hardest exercise."
+    "note": "MiMC: one cube per round: The cipher itself: a key addition, a round constant and a cube in every round, c_0 = 0, the key added again at the end, gcd(3, p − 1) = 1 for the cube to permute a prime field, and r = ⌈log_3 p⌉ rounds, derived from the interpolation attack. What statistics check: Section 4 argues that x^3 is differentially 2-uniform, so for the paper’s large fields any differential trail of two or more rounds has too low a probability to be useful (a bound on single trails, not a measurement), and that linear attacks pose no threat either — then sets the round count from interpolation instead. The fixture shows both halves of that argument. Challenge: The cipher the game runs, MiMC-p/p over a prime field, with the round count the paper prescribes for the hardest exercise."
   },
   {
     "label": "The interpolation attack",
@@ -32,7 +32,7 @@
     "doi": "10.1007/BFb0052332",
     "catalogId": "CL13893",
     "checkedUtc": "2026-12-31",
-    "note": "MiMC: one cube per round: Why the degree matters: a cipher that is a polynomial of low degree in its input can be rebuilt from enough known pairs by interpolation, without the key. Statistics say safe: The attack the statistics cannot see: with one more pair than the degree, interpolation predicts every ciphertext."
+    "note": "MiMC: one cube per round: Why the degree matters: a cipher that is a polynomial of low degree in its input can be rebuilt from enough known pairs by interpolation, without the key. What statistics check: The attack the statistics cannot see: with one more pair than the degree, interpolation predicts every ciphertext."
   },
   {
     "label": "HADES",

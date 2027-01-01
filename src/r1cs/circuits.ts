@@ -11,6 +11,7 @@
  * Rotations and shifts only rename wires.
  */
 import { R1CS, type LC } from './r1cs';
+import { hex64 } from '../field/field';
 import type { PoseidonParams } from '../poseidon/params';
 
 type Word = LC[]; // 32 bits, index 0 = least significant
@@ -123,6 +124,7 @@ export function sha256Circuit(msg: Uint8Array, cs: R1CS = new R1CS()): CircuitRu
     compressions.push(cs.constraints.length - before + (off === 0 ? 256 : 0));
   }
   const digestHex = cv.map((w) => wordValue(cs, w).toString(16).padStart(8, '0')).join('');
+  DIGEST_WORDS.set(cs, cv);
   return {
     name: 'SHA-256', constraints: cs.constraints.length, wires: cs.values.length, byKind: cs.countByKind(), firstUnsatisfied: cs.firstUnsatisfied(),
     output: [digestHex], compressions, inputBits: padded.length * 8, calls: padded.length / 64, digestHex, cs,
@@ -145,10 +147,10 @@ function powGadget(cs: R1CS, x: LC, alpha: number): LC {
   throw new RangeError('Only x^5 and x^7 are built here.');
 }
 
-/** The Poseidon permutation as a circuit over its own field. */
-export function poseidonCircuit(params: PoseidonParams, input: readonly bigint[], cs: R1CS = new R1CS(params.spec.p)): CircuitRun & { cs: R1CS } {
-  const { t, RF, RP, alpha } = params.spec;
-  let s: LC[] = input.map((v) => cs.wireLC(cs.alloc(v)));
+/** The Poseidon permutation on a state of linear combinations: 3t per full round, 3 per partial round. */
+export function permuteGadget(cs: R1CS, params: PoseidonParams, state: readonly LC[]): LC[] {
+  const { RF, RP, alpha } = params.spec;
+  let s = state.slice();
   let k = 0;
   for (let r = 0; r < RF + RP; r++) {
     const full = r < RF / 2 || r >= RF / 2 + RP;
@@ -156,6 +158,13 @@ export function poseidonCircuit(params: PoseidonParams, input: readonly bigint[]
     s = s.map((x, i) => (full || i === 0 ? powGadget(cs, x, Number(alpha)) : x));
     s = params.mds.map((row) => row.reduce<LC>((acc, m, j) => cs.add(acc, s[j], m), new Map()));
   }
+  return s;
+}
+
+/** The Poseidon permutation as a circuit over its own field. */
+export function poseidonCircuit(params: PoseidonParams, input: readonly bigint[], cs: R1CS = new R1CS(params.spec.p)): CircuitRun & { cs: R1CS } {
+  const { t } = params.spec;
+  const s = permuteGadget(cs, params, input.map((v) => cs.wireLC(cs.alloc(v))));
   return {
     name: 'Poseidon', constraints: cs.constraints.length, wires: cs.values.length, byKind: cs.countByKind(), firstUnsatisfied: cs.firstUnsatisfied(),
     output: s.map((x) => cs.value(x).toString(16)), inputBits: (t - 1) * (params.spec.p.toString(2).length - 1), calls: 1, cs,
@@ -173,3 +182,108 @@ export function mimc7Circuit(constants: readonly bigint[], key: bigint, x: bigin
     output: [cs.value(out).toString(16)], inputBits: cs.F.p.toString(2).length - 1, calls: 1, cs,
   };
 }
+
+// ---------------------------------------------------------------------------------------------
+// Complete hashes (review P1 and P2, 2027-01-01): the whole sponge or the whole padded SHA-256,
+// with the claimed digest bound to public wires, so matched workloads are COUNTED, not scaled.
+// ---------------------------------------------------------------------------------------------
+
+/** Capacity value of the lab's variable-length sponge (Poseidon §4.2, o = 1). */
+const SPONGE_CAPACITY = 2n ** 64n;
+
+export interface HashCircuitRun {
+  readonly name: string;
+  readonly constraints: number;
+  readonly byKind: ReturnType<R1CS['countByKind']>;
+  readonly firstUnsatisfied: number;
+  /** The kind of the first constraint that fails, if any. */
+  readonly failedKind: string | null;
+  readonly calls: number;
+  /** The digest the witness computes (hex), and the digest claimed on the public wire(s). */
+  readonly computed: string;
+  readonly claimed: string;
+  readonly publicWires: number;
+  readonly privateWires: number;
+  readonly cs: R1CS;
+}
+
+function finish(name: string, cs: R1CS, calls: number, computed: string, claimed: string): HashCircuitRun {
+  const bad = cs.firstUnsatisfied();
+  return {
+    name, constraints: cs.constraints.length, byKind: cs.countByKind(), firstUnsatisfied: bad, failedKind: bad < 0 ? null : cs.constraints[bad].kind,
+    calls, computed, claimed, publicWires: cs.publicWires.length, privateWires: cs.values.length - 1 - cs.publicWires.length, cs,
+  };
+}
+
+/**
+ * Bytes as BN254 elements inside the circuit: 31-byte big-endian chunks (248 bits < 253), each
+ * byte as 8 bit wires with booleanity constraints. The encoding overhead is 8 constraints per byte.
+ */
+export function bytesToElements(cs: R1CS, bytes: Uint8Array): { lcs: LC[]; values: bigint[] } {
+  const lcs: LC[] = [];
+  const values: bigint[] = [];
+  for (let off = 0; off < bytes.length; off += 31) {
+    const chunk = bytes.subarray(off, Math.min(off + 31, bytes.length));
+    let packed: LC = new Map();
+    let v = 0n;
+    for (const byte of chunk) {
+      v = (v << 8n) | BigInt(byte);
+      packed = cs.scale(packed, 256n);
+      for (let i = 7; i >= 0; i--) packed = cs.add(packed, cs.bit(BigInt((byte >> i) & 1)), 1n << BigInt(i));
+    }
+    lcs.push(packed);
+    values.push(v);
+  }
+  return { lcs, values };
+}
+
+/**
+ * The lab's variable-length Poseidon sponge as a circuit: pad with one 1 then 0s to a multiple of
+ * the rate (constants, free), start from (2^64, 0, 0), absorb two elements per permutation, output
+ * state[1] — bound to a public wire holding `claimed` (the honest digest unless given).
+ * The message wires are private: "I know a preimage of this public digest".
+ */
+export function poseidonSpongeCircuit(params: PoseidonParams, message: readonly bigint[] | { lcs: LC[] }, claimed?: bigint, cs: R1CS = new R1CS(params.spec.p)): HashCircuitRun {
+  const rate = params.spec.t - 1;
+  const lcs: LC[] = Array.isArray(message) ? (message as readonly bigint[]).map((v) => cs.wireLC(cs.alloc(v))) : (message as { lcs: LC[] }).lcs;
+  const padded: LC[] = [...lcs, cs.const(1n)];
+  while (padded.length % rate) padded.push(cs.const(0n));
+  let state: LC[] = [cs.const(SPONGE_CAPACITY), ...Array.from({ length: rate }, () => cs.const(0n))];
+  let calls = 0;
+  for (let b = 0; b < padded.length; b += rate) {
+    state = state.map((x, i) => (i === 0 ? x : cs.add(x, padded[b + i - 1])));
+    state = permuteGadget(cs, params, state);
+    calls++;
+  }
+  const digest = cs.value(state[1]);
+  const claim = claimed ?? digest;
+  cs.bindPublic(state[1], claim);
+  return finish('Poseidon sponge', cs, calls, hex64(digest), hex64(cs.F.norm(claim)));
+}
+
+/** SHA-256 of a message as a circuit, with its 256-bit digest bound to two public 128-bit wires. */
+export function sha256HashCircuit(msg: Uint8Array, claimedHex?: string): HashCircuitRun {
+  const cs = new R1CS();
+  const run = sha256Circuit(msg, cs);
+  const claim = claimedHex ?? run.digestHex;
+  if (!/^[0-9a-f]{64}$/.test(claim)) throw new RangeError('A claimed SHA-256 digest is 64 lowercase hex digits.');
+  // Rebuild the final chaining value's bit wires: the last 8 words are the last 8 × 32 bits allocated by addWords.
+  const digestBits = lastDigestBits(cs);
+  for (let half = 0; half < 2; half++) {
+    let lc: LC = new Map();
+    for (let w = 0; w < 4; w++) {
+      const word = digestBits[half * 4 + w];
+      for (let i = 0; i < 32; i++) lc = cs.add(lc, word[i], 1n << BigInt(32 * (3 - w) + i));
+    }
+    cs.bindPublic(lc, BigInt(`0x${claim.slice(32 * half, 32 * half + 32)}`));
+  }
+  return finish('SHA-256', cs, run.calls, run.digestHex, claim);
+}
+
+/** The bit wires of the last compression's eight output words, recorded by sha256Circuit. */
+function lastDigestBits(cs: R1CS): Word[] {
+  const words = DIGEST_WORDS.get(cs);
+  if (!words) throw new Error('No SHA-256 digest was built in this constraint system.');
+  return words;
+}
+const DIGEST_WORDS = new WeakMap<R1CS, Word[]>();

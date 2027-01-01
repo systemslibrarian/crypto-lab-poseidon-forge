@@ -79,3 +79,31 @@ describe('Poseidon permutation and sponge', () => {
     expect(() => permute(params, [1n, 2n])).toThrow('exactly 3 field elements');
   });
 });
+
+// Outside review of 2027-01-01, P3: the canonical domain and the padding boundary. Digests from
+// docs/kat/poseidon_sponge_reference.py (a separate CPython program), not from this code.
+describe('review P3 — canonical field elements and the padding boundary', () => {
+  const p = BN254_T3.p;
+  it('P3 FAIL-CLOSED: an integer outside 0 … p − 1 is refused, not reduced — so x and x + p cannot collide', () => {
+    expect(() => spongeHash(params, [p + 1n])).toThrow('not a canonical field element');
+    expect(() => spongeHash(params, [1n, -1n])).toThrow('Message element 1 is not a canonical field element');
+    expect(() => permute(params, [0n, 1n, p])).toThrow('State element 2 is not a canonical field element');
+    expect(hex64(spongeHash(params, [p - 1n]).digest)).toMatch(/^0x[0-9a-f]{64}$/);
+    expect(spongeHash(params, [1n]).digest).not.toBe(spongeHash(params, [0n]).digest);
+  });
+
+  it('P3 padding boundary: lengths 1, 2 and 4 pad to 2, 4 and 6 elements — 1, 2 and 3 calls — with the reference digests', () => {
+    const cases: [bigint[], bigint[], number, string][] = [
+      [[7n], [7n, 1n], 1, '0x264daa77d09fa945dbb7b86643494e83ce7fc6622091765b61edb8562c36fb87'],
+      [[7n, 8n], [7n, 8n, 1n, 0n], 2, '0x29bd6d0dbbe2c43b8761cbb12b2e923f8f46e5bb921b050fcc1f44494c739331'],
+      [[7n, 8n, 9n, 10n], [7n, 8n, 9n, 10n, 1n, 0n], 3, '0x0102d7aa8f48cba56bbd784b3ccabb4a8327700cc8f8c53f6920cfbd6d8b1024'],
+    ];
+    for (const [msg, padded, calls, digest] of cases) {
+      const r = spongeHash(params, msg);
+      expect([r.padded, r.calls, hex64(r.digest)]).toEqual([padded, calls, digest]);
+    }
+    // The 10* padding separates a message from the same message with a trailing 0 or 1.
+    const d = (m: bigint[]) => hex64(spongeHash(params, m).digest);
+    expect(new Set([d([7n]), d([7n, 0n]), d([7n, 1n]), d([7n, 1n, 0n])]).size).toBe(4);
+  });
+});

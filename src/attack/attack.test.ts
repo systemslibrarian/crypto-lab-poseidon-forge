@@ -67,7 +67,7 @@ describe('Toy Poseidon CICO (Fact 9)', () => {
   });
 });
 
-describe('Statistics say safe (Fact 11, the negative-claim fixture)', () => {
+describe('What statistics check (Fact 11, the negative-claim fixture)', () => {
   it('bounds: 11 for 16 rows of 65,537 (hand: 0.00087 ≤ 0.1% < 0.0105) and √ln(64000) = 3.33', () => {
     expect(ddtBound()).toBe(11);
     expect(linearBound()).toBeCloseTo(3.3267, 4);

@@ -249,7 +249,8 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
   await expect(page.locator('#panel-count')).toBeVisible();
   await expect(page.locator('#panel-count h2')).toHaveCount(1);
   await expect(page.locator('#cn-out .verdict[data-verdict="counted"]')).toHaveCount(1);
-  await expect(page.locator('#cn-table tbody tr')).toHaveCount(3);
+  await expect(page.locator('#cn-table tbody tr')).toHaveCount(2);
+  await expect(page.locator('#cn-workloads tbody tr')).toHaveCount(3);
   await expect(page.locator('.verdict')).toHaveCount(1);
   for (const id of ['mimc', 'poseidon', 'attack', 'stats']) {
     await expect(page.locator(`#panel-${id}`)).toBeHidden();
@@ -658,6 +659,9 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await page.locator('#cn-tamper').click();
   await expect(page.locator('#cn-tamper-out .verdict[data-verdict="tamper-rejected"]')).toHaveCount(1);
   await scanAt('Count: a tampered witness rejected');
+  await page.locator('#cn-wrong-claim').click();
+  await expect(page.locator('#cn-claim-out .verdict[data-verdict="claim-rejected"]')).toHaveCount(1);
+  await scanAt('Count: a wrong claimed digest rejected');
   await page.locator('#cn-raw > summary').click();
   await page.locator('#panel-count details.threat > summary').click();
   await scanAt('Count: data and threat model opened');
@@ -703,8 +707,8 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await expect(page.locator('#at-cico-out .verdict[data-verdict="cico-solved"]')).toHaveCount(1, { timeout: 60_000 });
   await scanAt('Attack: CICO solved');
 
-  // ── Statistics say safe ─────────────────────────────────────────────────
-  await openTab(page, /Statistics say safe/, '#panel-stats');
+  // ── What statistics check ─────────────────────────────────────────────────
+  await openTab(page, /What statistics check/, '#panel-stats');
   await expect(page.locator('#st-out .verdict[data-verdict="all-checks-passed-key-recovered"]')).toHaveCount(1, { timeout: 60_000 });
   await scanAt('Stats: the negative-claim fixture');
   await page.locator('#st-rounds').selectOption('1');
@@ -730,7 +734,7 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await scanAt('Challenge: oracle error named');
 
   // ── Hover, which persists after a click ─────────────────────────────────
-  await openTab(page, /Statistics say safe/, '#panel-stats');
+  await openTab(page, /What statistics check/, '#panel-stats');
   await page.locator('#st-run').hover();
   await scanAt('a primary button hovered');
   await page.getByRole('tab', { name: /Solving the equations/ }).hover();

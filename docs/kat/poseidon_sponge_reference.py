@@ -56,3 +56,13 @@ print("permutation KAT poseidonperm_x5_254_3 [0,1,2]: matches test_vectors.txt")
 for msg in ([], [1, 2, 3], [1, 2, 3, 4, 5]):
     h, calls = sponge(msg)
     print(f"sponge {msg}: {calls} permutation call(s) -> 0x{h:064x}")
+
+# Review P1/P3 (2027-01-01): padding-boundary vectors (message lengths 1, 2 and 4 pad to 2, 4 and 6
+# elements: 1, 2 and 3 calls) and the matched workloads of exhibit 01.
+for msg in ([7], [7, 8], [7, 8, 9, 10], [42], [42, 43]):
+    h, calls = sponge(msg)
+    print(f"sponge {msg}: {calls} permutation call(s) -> 0x{h:064x}")
+data = bytes(range(64))
+elements = [int.from_bytes(data[i:i + 31], "big") for i in range(0, len(data), 31)]
+h, calls = sponge(elements)
+print(f"sponge of bytes 0..63 packed as 31-byte big-endian elements {[hex(e) for e in elements]}: {calls} call(s) -> 0x{h:064x}")

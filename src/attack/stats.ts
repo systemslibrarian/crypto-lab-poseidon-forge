@@ -2,8 +2,8 @@
  * Exhibit 05: the statistical checks a designer runs, and the algebraic attack they miss.
  *
  * Over F_65537 every input can be tabulated, so the checks are exhaustive over x:
- *  - rounds ≥ 2: MiMC's own argument that any two-round differential trail is too
- *    improbable to use (x^3 is differentially 2-uniform);
+ *  - rounds ≥ 2: MiMC's own argument (for its large fields) that any differential trail of two
+ *    or more rounds is too improbable to use (x^3 is differentially 2-uniform) — restated, not measured;
  *  - differential: 16 nonzero input differences a, each full DDT row
  *    #{x : E(x + a) − E(x) = b} over all 65,537 x; the largest count must not exceed
  *    the bound a random permutation stays within with probability ≥ 99.9%;
@@ -118,7 +118,7 @@ export function statsFixture(rounds: number, key: number): StatsRun {
   const bound = ddtBound();
   const lbound = linearBound();
   const checks: Check[] = [
-    { key: 'two-rounds', text: `At least 2 rounds, MiMC's own bound for differential trails — ${rounds} round${rounds === 1 ? '' : 's'}`, ok: rounds >= 2, enforced: true },
+    { key: 'two-rounds', text: `At least 2 rounds, as MiMC’s argument about differential trails requires (a design argument restated, not a measurement) — ${rounds} round${rounds === 1 ? '' : 's'}`, ok: rounds >= 2, enforced: true },
     { key: 'differential', text: `Largest count in ${DDT_ROWS} full difference tables ≤ ${bound} — ${ddtMax}`, ok: ddtMax <= bound, enforced: true },
     { key: 'linear', text: `Largest of ${LAT_PAIRS} linear correlations × √p ≤ ${lbound.toFixed(2)} — ${latMax.toFixed(2)}`, ok: latMax <= lbound, enforced: true },
   ];

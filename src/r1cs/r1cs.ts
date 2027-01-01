@@ -10,13 +10,19 @@ import { BN254_R, Field } from '../field/field';
 /** A linear combination: wire index → coefficient. Wire 0 is the constant 1. */
 export type LC = Map<number, bigint>;
 
-export type Kind = 'booleanity' | 'xor' | 'and' | 'addition' | 'sbox' | 'linear';
+export type Kind = 'booleanity' | 'xor' | 'and' | 'addition' | 'sbox' | 'linear' | 'output';
 export interface Constraint { readonly a: LC; readonly b: LC; readonly c: LC; readonly kind: Kind }
 
 export class R1CS {
   readonly F: Field;
   readonly values: bigint[] = [1n];
   readonly constraints: Constraint[] = [];
+  /**
+   * Wires a verifier would see (review P2, 2027-01-01). Every other wire is private witness. The
+   * constraint system alone proves nothing to anyone: binding the claimed digest to a public wire
+   * is what makes a wrong claim fail a constraint — and a proof system is still needed on top.
+   */
+  readonly publicWires: number[] = [];
   constructor(p: bigint = BN254_R) {
     this.F = new Field(p);
   }
@@ -32,6 +38,18 @@ export class R1CS {
   alloc(v: bigint): number {
     this.values.push(this.F.norm(v));
     return this.values.length - 1;
+  }
+  /** A new PUBLIC wire holding v (an input or output a verifier knows). */
+  allocPublic(v: bigint): number {
+    const w = this.alloc(v);
+    this.publicWires.push(w);
+    return w;
+  }
+  /** Bind a computed value to a public wire holding the CLAIMED value: (lc) × 1 = claimed. One constraint. */
+  bindPublic(lc: LC, claimed: bigint): number {
+    const w = this.allocPublic(claimed);
+    this.enforce(lc, this.const(1n), this.wireLC(w), 'output');
+    return w;
   }
   isConst(a: LC): boolean {
     for (const k of a.keys()) if (k !== 0) return false;
@@ -77,7 +95,7 @@ export class R1CS {
     return this.constraints.findIndex((k) => this.F.mul(this.value(k.a), this.value(k.b)) !== this.value(k.c));
   }
   countByKind(): Record<Kind, number> {
-    const out: Record<Kind, number> = { booleanity: 0, xor: 0, and: 0, addition: 0, sbox: 0, linear: 0 };
+    const out: Record<Kind, number> = { booleanity: 0, xor: 0, and: 0, addition: 0, sbox: 0, linear: 0, output: 0 };
     for (const k of this.constraints) out[k.kind]++;
     return out;
   }

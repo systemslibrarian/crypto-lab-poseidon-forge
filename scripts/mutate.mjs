@@ -180,6 +180,62 @@ export const MUTATIONS = [
     replace: '--text-dim: #4a525c;',
     owner: A11Y,
   },
+  {
+    id: 'M22', what: 'review P3: the sponge reduces a non-canonical message element instead of refusing it',
+    file: 'src/poseidon/poseidon.ts',
+    anchor: "  const padded = [...message.map((m, i) => assertCanonical(m, p, `Message element ${i}`)), 1n];",
+    replace: "  const padded = [...message.map((m) => F.norm(m)), 1n];",
+    owner: UNIT('P3 FAIL-CLOSED: an integer outside 0 … p − 1 is refused'),
+  },
+  {
+    id: 'M23', what: 'review P3: the canonical check lets x = p through',
+    file: 'src/poseidon/poseidon.ts',
+    anchor: "x < 0n || x >= p)",
+    replace: "x < 0n || x > p)",
+    owner: UNIT('P3 FAIL-CLOSED: an integer outside 0 … p − 1 is refused'),
+  },
+  {
+    id: 'M24', what: 'review P1: the sponge circuit drops the padding 1 — two elements fit one call',
+    file: 'src/r1cs/circuits.ts',
+    anchor: "  const padded: LC[] = [...lcs, cs.const(1n)];",
+    replace: "  const padded: LC[] = [...lcs];",
+    owner: UNIT('P1 matched workloads'),
+  },
+  {
+    id: 'M25', what: 'review P1: bytes become field elements for free (no booleanity constraints)',
+    file: 'src/r1cs/circuits.ts',
+    anchor: "      for (let i = 7; i >= 0; i--) packed = cs.add(packed, cs.bit(BigInt((byte >> i) & 1)), 1n << BigInt(i));",
+    replace: "      for (let i = 7; i >= 0; i--) packed = cs.add(packed, cs.const(BigInt((byte >> i) & 1)), 1n << BigInt(i));",
+    owner: UNIT('P1 matched workloads'),
+  },
+  {
+    id: 'M26', what: 'review P1: the complete-hash ratio is the per-call ratio after all (shown on the page)',
+    file: 'src/r1cs/workloads.ts',
+    anchor: "ratio: sha.constraints / poseidon.constraints };",
+    replace: "ratio: 27184 / 243 };",
+    owner: CLAIM('review P1: complete hashes on matched workloads'),
+  },
+  {
+    id: 'M27', what: 'review P2: the output binding constrains nothing — a wrong claimed digest is accepted (shown on the page)',
+    file: 'src/r1cs/r1cs.ts',
+    anchor: "    this.enforce(lc, this.const(1n), this.wireLC(w), 'output');",
+    replace: "    this.enforce(lc, this.const(1n), lc, 'output');",
+    owner: CLAIM('review P2: with the input fixed, a wrong claimed digest fails'),
+  },
+  {
+    id: 'M28', what: 'review P3: the sponge is no longer labelled as the lab’s own',
+    file: 'src/ui/poseidonPanel.ts',
+    anchor: "      h('strong', {}, 'This lab’s sponge, not an interoperable Poseidon hash. '),\n",
+    replace: "",
+    owner: CLAIM('review P3: a non-canonical element is refused'),
+  },
+  {
+    id: 'M29', what: 'review P4: the statement that no threshold proves security removed',
+    file: 'src/ui/statsPanel.ts',
+    anchor: ", and no threshold here proves security.",
+    replace: ".",
+    owner: CLAIM('review P4: the statistics exhibit says exactly what ran'),
+  },
 ];
 
 // Vitest colours its summary even through a pipe, and the colour codes sit between
