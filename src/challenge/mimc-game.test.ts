@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import { P64 } from '../field/field';
 import { BUDGET_MESSAGE, CLOSED_MESSAGE, EXERCISES, FIRST_MESSAGE, GAME_BYTES, QUERY_MESSAGE, RETURN_MESSAGE, createMimcGame, keyOf, type ExerciseId } from './mimc-game';
@@ -27,6 +28,22 @@ describe('The MiMC key-recovery Challenge', () => {
     expect(v.constants[0]).toBe('0');
     expect(typeof v.y).toBe('string');
     expect(BigInt(v.y) < P64).toBe(true);
+  });
+
+  it('each exercise encrypts with its own round count: ciphertexts recomputed here with an independent MiMC', async () => {
+    const p = P64;
+    const c = (i: number): bigint => (i === 0 ? 0n : createHash('sha256').update(`crypto-lab-poseidon-forge/mimc/${i}`).digest().readBigUInt64BE(0) % p);
+    const pow3 = (v: bigint): bigint => (((v % p) * (v % p)) % p * (v % p)) % p;
+    for (const [id, rounds] of [['rounds-4', 4], ['rounds-6', 6], ['rounds-41', 41]] as const) {
+      const game = await createMimcGame(id, fixed(5));
+      const key = keyOf(fixed(5).randomBytes(GAME_BYTES));
+      const v = (await game.oracles.encrypt(123)) as Record<string, any>;
+      let s = 123n;
+      for (let i = 0; i < rounds; i++) s = pow3(s + key + c(i));
+      expect(v.y, id).toBe(((s + key) % p).toString());
+      expect(v.rounds).toBe(rounds);
+      expect(v.constants).toHaveLength(rounds);
+    }
   });
 
   it('fails closed: a bad plaintext, a fourth query, an answer first, a malformed answer, sticky failure, a closed game', async () => {

@@ -35,7 +35,7 @@ const lockedRunner = JSON.parse(readFileSync(join(root, 'package-lock.json'), 'u
 const owners = {
   "inverted scorer": "the worked program wins exactly as predicted: rounds-4 1, rounds-6 1, rounds-41 0",
   "query budget raised": "fails closed: a bad plaintext, a fourth query, an answer first, a malformed answer, sticky failure, a closed game",
-  "round count capped": "the worked program wins exactly as predicted: rounds-4 1, rounds-6 1, rounds-41 0",
+  "round count capped": "each exercise encrypts with its own round count: ciphertexts recomputed here with an independent MiMC",
   "ciphertext of a different plaintext": "the worked program wins exactly as predicted: rounds-4 1, rounds-6 1, rounds-41 0",
   "plaintext bound off by one": "fails closed: a bad plaintext, a fourth query, an answer first, a malformed answer, sticky failure, a closed game",
   "any string answer accepted": "fails closed: a bad plaintext, a fourth query, an answer first, a malformed answer, sticky failure, a closed game",
