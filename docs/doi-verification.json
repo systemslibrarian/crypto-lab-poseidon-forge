@@ -1,0 +1,150 @@
+{
+  "checkedUtc": "2026-12-31",
+  "scope": "Bibliographic checks for every entry of src/reading.json: each DOI resolves in OpenAlex and Crossref with the cited title, ordered authors, year and pages; the Poseidon paper has no DOI and was checked against the USENIX open-access page and its PDF (pp. 519–535). Master Catalog Paper IDs were read from the owner's catalog export; the Drive copies of CL11531, EP2016-0492, EP2019-1107, EP2020-0182 and CL13893 were read for the notes. LNCS volume numbers were not verified and are omitted. No change to cryptographic code, attack exercises or research claims.",
+  "records": [
+    {
+      "label": "SHA-256",
+      "doi": "10.6028/NIST.FIPS.180-4",
+      "catalogId": null,
+      "citation": "National Institute of Standards and Technology, “Secure Hash Standard (SHS),” FIPS PUB 180-4, 2015.",
+      "checkedUtc": "2026-12-31",
+      "title": "Secure hash standard",
+      "authors": [],
+      "year": 2015,
+      "openalexId": "W4248987559",
+      "pages": null,
+      "metadataSource": "https://api.openalex.org/works/doi:10.6028/NIST.FIPS.180-4",
+      "crossref": "https://api.crossref.org/works/10.6028/NIST.FIPS.180-4"
+    },
+    {
+      "label": "Poseidon",
+      "doi": null,
+      "catalogId": "CL1666",
+      "citation": "Lorenzo Grassi, Dmitry Khovratovich, Christian Rechberger, Arnab Roy and Markus Schofnegger, “Poseidon: A New Hash Function for Zero-Knowledge Proof Systems,” 30th USENIX Security Symposium, 2021, pp. 519–535.",
+      "checkedUtc": "2026-12-31",
+      "officialSource": "https://www.usenix.org/conference/usenixsecurity21/presentation/grassi",
+      "noDoiReason": "USENIX Security proceedings carry no DOI; the official open-access page is the stable source.",
+      "pages": "519-535",
+      "year": 2021,
+      "metadataSource": "https://www.usenix.org/system/files/sec21-grassi.pdf (title page and running page numbers)"
+    },
+    {
+      "label": "MiMC",
+      "doi": "10.1007/978-3-662-53887-6_7",
+      "catalogId": "EP2016-0492",
+      "citation": "Martin Albrecht, Lorenzo Grassi, Christian Rechberger, Arnab Roy and Tyge Tiessen, “MiMC: Efficient Encryption and Cryptographic Hashing with Minimal Multiplicative Complexity,” ASIACRYPT 2016, pp. 191–219.",
+      "checkedUtc": "2026-12-31",
+      "title": "MiMC: Efficient Encryption and Cryptographic Hashing with Minimal Multiplicative Complexity",
+      "authors": [
+        "Martin R. Albrecht",
+        "Lorenzo Grassi",
+        "Christian Rechberger",
+        "Arnab Roy",
+        "Tyge Tiessen"
+      ],
+      "year": 2016,
+      "openalexId": "W2552640487",
+      "pages": "191-219",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-662-53887-6_7",
+      "crossref": "https://api.crossref.org/works/10.1007/978-3-662-53887-6_7"
+    },
+    {
+      "label": "The interpolation attack",
+      "doi": "10.1007/BFb0052332",
+      "catalogId": "CL13893",
+      "citation": "Thomas Jakobsen and Lars R. Knudsen, “The Interpolation Attack on Block Ciphers,” Fast Software Encryption (FSE 1997), pp. 28–40.",
+      "checkedUtc": "2026-12-31",
+      "title": "The interpolation attack on block ciphers",
+      "authors": [
+        "Thomas Jakobsen",
+        "Lars Ramkilde Knudsen"
+      ],
+      "year": 1997,
+      "openalexId": "W1654806544",
+      "pages": "28-40",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/BFb0052332",
+      "crossref": "https://api.crossref.org/works/10.1007/BFb0052332"
+    },
+    {
+      "label": "HADES",
+      "doi": "10.1007/978-3-030-45724-2_23",
+      "catalogId": "EP2019-1107",
+      "citation": "Lorenzo Grassi, Reinhard Lüftenegger, Christian Rechberger, Dragos Rotaru and Markus Schofnegger, “On a Generalization of Substitution-Permutation Networks: The HADES Design Strategy,” EUROCRYPT 2020, pp. 674–704.",
+      "checkedUtc": "2026-12-31",
+      "title": "On a Generalization of Substitution-Permutation Networks: The HADES Design Strategy",
+      "authors": [
+        "Lorenzo Grassi",
+        "Reinhard Lüftenegger",
+        "Christian Rechberger",
+        "Dragos Rotaru",
+        "Markus Schofnegger"
+      ],
+      "year": 2020,
+      "openalexId": "W2977846258",
+      "pages": "674-704",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-030-45724-2_23",
+      "crossref": "https://api.crossref.org/works/10.1007/978-3-030-45724-2_23"
+    },
+    {
+      "label": "The bounty attacks",
+      "doi": "10.46586/tosc.v2022.i3.73-101",
+      "catalogId": "CL11531",
+      "citation": "Augustin Bariant, Clémence Bouvier, Gaëtan Leurent and Léo Perrin, “Algebraic Attacks against Some Arithmetization-Oriented Primitives,” IACR Transactions on Symmetric Cryptology 2022(3), pp. 73–101.",
+      "checkedUtc": "2026-12-31",
+      "title": "Algebraic Attacks against Some Arithmetization-Oriented Primitives",
+      "authors": [
+        "Augustin Bariant",
+        "Clémence Bouvier",
+        "Gaëtan Leurent",
+        "Léo Paul Perrin"
+      ],
+      "year": 2022,
+      "openalexId": "W4295067264",
+      "pages": "73-101",
+      "metadataSource": "https://api.openalex.org/works/doi:10.46586/tosc.v2022.i3.73-101",
+      "crossref": "https://api.crossref.org/works/10.46586/tosc.v2022.i3.73-101"
+    },
+    {
+      "label": "Full MiMC over binary fields",
+      "doi": "10.1007/978-3-030-64837-4_16",
+      "catalogId": "EP2020-0182",
+      "citation": "Maria Eichlseder, Lorenzo Grassi, Reinhard Lüftenegger, Morten Øygarden, Christian Rechberger, Markus Schofnegger and Qingju Wang, “An Algebraic Attack on Ciphers with Low-Degree Round Functions: Application to Full MiMC,” ASIACRYPT 2020, pp. 477–506.",
+      "checkedUtc": "2026-12-31",
+      "title": "An Algebraic Attack on Ciphers with Low-Degree Round Functions: Application to Full MiMC",
+      "authors": [
+        "Maria Eichlseder",
+        "Lorenzo Grassi",
+        "Reinhard Lüftenegger",
+        "Morten Øygarden",
+        "Christian Rechberger",
+        "Markus Schofnegger",
+        "Qingju Wang"
+      ],
+      "year": 2020,
+      "openalexId": "W3009904134",
+      "pages": "477-506",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-030-64837-4_16",
+      "crossref": "https://api.crossref.org/works/10.1007/978-3-030-64837-4_16"
+    },
+    {
+      "label": "Rescue",
+      "doi": "10.46586/tosc.v2020.i3.1-45",
+      "catalogId": null,
+      "citation": "Abdelrahaman Aly, Tomer Ashur, Eli Ben-Sasson, Siemen Dhooghe and Alan Szepieniec, “Design of Symmetric-Key Primitives for Advanced Cryptographic Protocols,” IACR Transactions on Symmetric Cryptology 2020(3), pp. 1–45.",
+      "checkedUtc": "2026-12-31",
+      "title": "Design of Symmetric-Key Primitives for Advanced Cryptographic Protocols",
+      "authors": [
+        "Abdelrahaman Aly",
+        "Tomer Ashur",
+        "Eli Ben‐Sasson",
+        "Siemen Dhooghe",
+        "Alan Szepieniec"
+      ],
+      "year": 2020,
+      "openalexId": "W4253496694",
+      "pages": "1-45",
+      "metadataSource": "https://api.openalex.org/works/doi:10.46586/tosc.v2020.i3.1-45",
+      "crossref": "https://api.crossref.org/works/10.46586/tosc.v2020.i3.1-45"
+    }
+  ]
+}

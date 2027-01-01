@@ -1,0 +1,26 @@
+[
+  {
+    "id": "snark-arena",
+    "title": "SNARK Arena"
+  },
+  {
+    "id": "stark-tower",
+    "title": "STARK Tower"
+  },
+  {
+    "id": "jevil",
+    "title": "Jevil"
+  },
+  {
+    "id": "sat-break",
+    "title": "SAT Break"
+  },
+  {
+    "id": "polynomial-forge",
+    "title": "Polynomial Forge"
+  },
+  {
+    "id": "mds-forge",
+    "title": "MDS Forge"
+  }
+]

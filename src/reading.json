@@ -1,0 +1,69 @@
+[
+  {
+    "label": "SHA-256",
+    "citation": "National Institute of Standards and Technology, “Secure Hash Standard (SHS),” FIPS PUB 180-4, 2015.",
+    "doi": "10.6028/NIST.FIPS.180-4",
+    "catalogId": null,
+    "checkedUtc": "2026-12-31",
+    "note": "Counting multiplications: The SHA-256 the circuit computes, with the two test messages whose digests it must reproduce: rotations and shifts on 32-bit words, Ch, Maj and additions mod 2^32 — all of them bit operations, and so all of them constraints in a prime-field circuit."
+  },
+  {
+    "label": "Poseidon",
+    "citation": "Lorenzo Grassi, Dmitry Khovratovich, Christian Rechberger, Arnab Roy and Markus Schofnegger, “Poseidon: A New Hash Function for Zero-Knowledge Proof Systems,” 30th USENIX Security Symposium, 2021, pp. 519–535.",
+    "doi": null,
+    "catalogId": "CL1666",
+    "officialSource": "https://www.usenix.org/conference/usenixsecurity21/presentation/grassi",
+    "linkLabel": "usenix.org/conference/usenixsecurity21/presentation/grassi",
+    "noDoiReason": "USENIX Security proceedings carry no DOI; the official open-access page is the stable source.",
+    "checkedUtc": "2026-12-31",
+    "note": "Counting multiplications: Section 6 counts 3tR_F + 3R_P constraints for x^5-Poseidon, because x^5 takes three multiplications and the linear layers are free; the circuit here reaches the same 243 for the reference instance. Poseidon: full and partial rounds: The reference instance for the BN254 field — width 3, x^5, 8 full and 57 partial rounds — its Grain-generated constants and Cauchy matrix, the test vector the page reproduces, and the sponge with the variable-length capacity value 2^64 and padding by a single 1. Solving the equations: Defines the CICO problem the toy solves and claims security against it; Section 5.5.2 estimates interpolation and Gröbner-basis attacks from the degree, as the round counts here do."
+  },
+  {
+    "label": "MiMC",
+    "citation": "Martin Albrecht, Lorenzo Grassi, Christian Rechberger, Arnab Roy and Tyge Tiessen, “MiMC: Efficient Encryption and Cryptographic Hashing with Minimal Multiplicative Complexity,” ASIACRYPT 2016, pp. 191–219.",
+    "doi": "10.1007/978-3-662-53887-6_7",
+    "catalogId": "EP2016-0492",
+    "checkedUtc": "2026-12-31",
+    "note": "MiMC: one cube per round: The cipher itself: a key addition, a round constant and a cube in every round, c_0 = 0, the key added again at the end, gcd(3, p − 1) = 1 for the cube to permute a prime field, and r = ⌈log_3 p⌉ rounds, derived from the interpolation attack. Statistics say safe: Section 4 argues that x^3 is differentially 2-uniform, so any two-round differential trail is already useless, and that linear attacks pose no threat either — then sets the round count from interpolation instead. The fixture shows both halves of that argument. Challenge: The cipher the game runs, MiMC-p/p over a prime field, with the round count the paper prescribes for the hardest exercise."
+  },
+  {
+    "label": "The interpolation attack",
+    "citation": "Thomas Jakobsen and Lars R. Knudsen, “The Interpolation Attack on Block Ciphers,” Fast Software Encryption (FSE 1997), pp. 28–40.",
+    "doi": "10.1007/BFb0052332",
+    "catalogId": "CL13893",
+    "checkedUtc": "2026-12-31",
+    "note": "MiMC: one cube per round: Why the degree matters: a cipher that is a polynomial of low degree in its input can be rebuilt from enough known pairs by interpolation, without the key. Statistics say safe: The attack the statistics cannot see: with one more pair than the degree, interpolation predicts every ciphertext."
+  },
+  {
+    "label": "HADES",
+    "citation": "Lorenzo Grassi, Reinhard Lüftenegger, Christian Rechberger, Dragos Rotaru and Markus Schofnegger, “On a Generalization of Substitution-Permutation Networks: The HADES Design Strategy,” EUROCRYPT 2020, pp. 674–704.",
+    "doi": "10.1007/978-3-030-45724-2_23",
+    "catalogId": "EP2019-1107",
+    "checkedUtc": "2026-12-31",
+    "note": "Poseidon: full and partial rounds: The design strategy behind the round plan: full S-box layers at both ends give wide-trail arguments against statistical attacks, and partial layers in the middle add algebraic degree cheaply."
+  },
+  {
+    "label": "The bounty attacks",
+    "citation": "Augustin Bariant, Clémence Bouvier, Gaëtan Leurent and Léo Perrin, “Algebraic Attacks against Some Arithmetization-Oriented Primitives,” IACR Transactions on Symmetric Cryptology 2022(3), pp. 73–101.",
+    "doi": "10.46586/tosc.v2022.i3.73-101",
+    "catalogId": "CL11531",
+    "checkedUtc": "2026-12-31",
+    "note": "Solving the equations: Univariate root-finding against round-reduced Feistel-MiMC and Poseidon, a trick that removes the first two rounds of an SPN, and the Ethereum Foundation bounty parameters — width 3, x^3, R_F = 8, p = 2^64 − 59 — with the complexities quoted in the table. Challenge: The method of the worked program: write what is known as a univariate polynomial over the field and solve it; the bounty field 2^64 − 59 is the one the game uses."
+  },
+  {
+    "label": "Full MiMC over binary fields",
+    "citation": "Maria Eichlseder, Lorenzo Grassi, Reinhard Lüftenegger, Morten Øygarden, Christian Rechberger, Markus Schofnegger and Qingju Wang, “An Algebraic Attack on Ciphers with Low-Degree Round Functions: Application to Full MiMC,” ASIACRYPT 2020, pp. 477–506.",
+    "doi": "10.1007/978-3-030-64837-4_16",
+    "catalogId": "EP2020-0182",
+    "checkedUtc": "2026-12-31",
+    "note": "Solving the equations: A key-recovery attack on every full-round MiMC over binary fields, from half the codebook, because the algebraic degree grows more slowly than believed; its authors state that it does not affect MiMC over prime fields like the ones here."
+  },
+  {
+    "label": "Rescue",
+    "citation": "Abdelrahaman Aly, Tomer Ashur, Eli Ben-Sasson, Siemen Dhooghe and Alan Szepieniec, “Design of Symmetric-Key Primitives for Advanced Cryptographic Protocols,” IACR Transactions on Symmetric Cryptology 2020(3), pp. 1–45.",
+    "doi": "10.46586/tosc.v2020.i3.1-45",
+    "catalogId": null,
+    "checkedUtc": "2026-12-31",
+    "note": "Solving the equations: The Marvellous answer to univariate attacks: alternate x^α with its inverse, so the cipher has low degree in neither direction — which is why the bounty attacks on Rescue-Prime needed multivariate systems instead."
+  }
+]
