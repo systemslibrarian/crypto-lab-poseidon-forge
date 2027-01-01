@@ -26,3 +26,7 @@ Every claim the page makes, how it is produced, the test that pins it, the sourc
 Fixture: exhibit 05, 6 rounds, key 31337. Enforced checks: at least 2 rounds ✓; the largest count in 16 full difference tables ≤ 11 ✓; the largest of 64 normalized linear correlations ≤ 3.33 ✓ — **EVERY STATISTICAL CHECK PASSED — AND THE KEY IS RECOVERED**. The claims suite recounts all 16 difference tables and 16 of the correlations with its own code, re-encrypts the two pairs, and checks 24 interpolated ciphertexts from 730 chosen pairs.
 
 The checks do what they are for: they rule out differential and linear attacks. They say nothing about the degree, which is what MiMC's and Poseidon's round counts are chosen against.
+
+## Mutations
+
+`scripts/mutate.mjs`: 21 of 21 killed (`mutations/observed.json`). `mutations/check-student-challenge.mjs`: 11 of 11 killed (`docs/evidence/student-challenge-mutations.json`).

@@ -58,12 +58,12 @@ python3 docs/kat/poseidon_sponge_reference.py   # the independent sponge referen
 
 ## Build & Verify
 
-- **Unit tests (Vitest): 49 tests in 9 files** — the official Poseidon constants, matrix and test vector; three sponge vectors from a separate Python program (two longer than one block); R1CS counts equal to hand formulas with every constraint satisfied and SHA-256 digests equal to FIPS 180-4; MiMC round trips, degrees and field rules; key recovery at 1–6 rounds; interpolation; CICO; the statistics fixture; the Challenge game, its fixtures and its fail-closed paths.
+- **Unit tests (Vitest): 50 tests in 9 files** — the official Poseidon constants, matrix and test vector; three sponge vectors from a separate Python program (two longer than one block); R1CS counts equal to hand formulas with every constraint satisfied and SHA-256 digests equal to FIPS 180-4; MiMC round trips, degrees and field rules; key recovery at 1–6 rounds; interpolation; CICO; the statistics fixture; the Challenge game, its fixtures and its fail-closed paths.
 - **Native Python kit: 14 tests** on Python 3 and 3.14.
 - **Claims suite (Playwright): 20 tests** — five displayed-claim tests that recompute the page from its published evidence (node:crypto SHA-256, MiMC and Poseidon from the official constants, the difference tables and correlations, every recovered key re-encrypted), the reading list, and fourteen Challenge tests.
 - **Accessibility gate: 4 full-drive tests** — axe-core WCAG 2.1 A/AA, arithmetic and non-text contrast, reflow at 380px, scroll-region and focus oracles over every driven state in dark and light.
 - **Maintenance controls: 12 tests** on the workflow, pinning and provenance, run before every build.
-- **Mutation ledgers** — `scripts/mutate.mjs` (`mutations/observed.json`) and `mutations/check-student-challenge.mjs` (`docs/evidence/student-challenge-mutations.json`).
+- **Mutation ledgers: 32 of 32 killed** — 21 in `scripts/mutate.mjs` (`mutations/observed.json`: a Grain tap moved, the self-shrinking rule inverted, constants not redrawn, the partial S-box on the wrong element, the MDS matrix transposed, the sponge capacity dropped, an XOR or booleanity constraint missing, an addition a bit short, MiMC's final key addition dropped, a wrong decryption exponent, squares for cubes, an early-stopping gcd, root-finding with no roots, interpolation signs, a shifted difference table, a loosened bound, a fixture check not enforced, the negative-claim text removed, a display off by one, an a11y token) and 11 in `mutations/check-student-challenge.mjs` (`docs/evidence/student-challenge-mutations.json`).
 - KAT sources: `docs/kat/poseidon-bn254-t3-reference.json` (official, MIT-licensed hadeshash) and `docs/kat/poseidon_sponge_reference.py`.
 
 ## Claim-to-evidence table

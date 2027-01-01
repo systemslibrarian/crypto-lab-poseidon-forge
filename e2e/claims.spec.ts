@@ -94,6 +94,9 @@ test.describe('displayed claims', () => {
         expect(v).toBe(mimc(p, d.rounds, BigInt(d.key), x));
       }
       await expect(page.locator('#mm-out [data-field="ciphertext"]')).toHaveText(d.ciphertext);
+      // The page's own cross-check: the cipher, its inverse and its polynomial agree at five points.
+      await expect(page.locator('#mm-out .verdict[data-verdict="round-trip"]')).toBeVisible();
+      await expect(page.locator('#mm-out .verdict')).toContainText('ROUND TRIP AND POLYNOMIAL AGREE');
     }
     await expect(page.locator('#mm-gcd [data-alpha="3"][data-gcd="3"]')).toHaveCount(1);
     await page.locator('#mm-x').fill('65537');

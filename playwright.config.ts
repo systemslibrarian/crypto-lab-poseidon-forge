@@ -7,7 +7,7 @@ import { defineConfig, devices } from '@playwright/test';
  *   - claims.spec.ts — what the page SAYS, recomputed independently.
  *
  * Port 4777 is this lab's own, assigned by the owner for this build; it is not yet in the catalog's
- * tools/playwright-ports.json registry on 2026-12-31; pinning it there is the
+ * tools/playwright-ports.json registry (2026-12-31); pinning it there is the
  * catalog session's step (never the Vite default 4173).
  *
  * PW_CHROMIUM_PATH lets a local run point at an installed browser when the
